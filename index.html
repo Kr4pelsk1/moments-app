@@ -1,29 +1,21 @@
-<!doctype html>
-<html lang="de"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#101522"><title>Moments</title>
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101522"><title>Moments</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#29344b,#101522 60%);color:#f7f5ff;font:16px -apple-system,BlinkMacSystemFont,sans-serif}
-header{padding:24px 20px;display:flex;justify-content:space-between;letter-spacing:.12em}.moon{font-size:26px;color:#e5ddff}
-main{max-width:620px;margin:auto;padding:8px 16px 100px}.hero{height:55vh;min-height:350px;border-radius:25px;position:relative;overflow:hidden;background:linear-gradient(0deg,#101522 0%,transparent 75%),url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80') center/cover}
-.hero div{position:absolute;bottom:22px;left:22px;right:22px}.hero h1{font-size:29px;margin:0 0 8px}.muted{color:#aab4c5;font-size:14px;line-height:1.5}
-.card{margin-top:16px;padding:18px;border:1px solid #354057;border-radius:20px;background:#1a2232}h2{margin:0 0 12px;font-size:21px}
-button,input,textarea{font:inherit;border-radius:13px;padding:12px;border:1px solid #46516a;background:#252f43;color:white}button{cursor:pointer}.primary{background:#d9d0ff;color:#171527;border:0;font-weight:650}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.actions button{flex:1}
-section[hidden]{display:none}.chatlog{height:38vh;overflow:auto;display:flex;flex-direction:column;gap:10px}.bubble{max-width:90%;padding:12px 14px;border-radius:16px;background:#303b52;line-height:1.4}.mine{align-self:flex-end;background:#d9d0ff;color:#171527}.row{display:flex;gap:8px;margin-top:10px}.row input{flex:1;min-width:0}textarea{width:100%}
-nav{position:fixed;bottom:0;left:0;right:0;padding:10px 8px calc(env(safe-area-inset-bottom) + 10px);display:flex;justify-content:space-around;background:#0e131ef2;border-top:1px solid #30394c}nav button{background:transparent;border:0;font-size:12px;color:#d4d8e3}
-</style></head><body>
-<header><span>MOMENTS</span><span class="moon">☾</span></header>
-<main>
-<section id="home"><div class="hero"><div><p class="muted">DEIN PERSÖNLICHER BEREICH</p><h1>Schön, dass du da bist.</h1><p>Willkommen bei Moments.</p></div></div>
-<div class="card"><h2>Simone</h2><p class="muted">Deine persönliche Begleiterin. Dies ist der erste Oberflächen-Prototyp.</p><div class="actions"><button class="primary" onclick="show('chat')">Chat öffnen</button><button onclick="show('memories')">Erinnerungen</button></div></div></section>
-<section id="chat" hidden><div class="card"><h2>Gespräch</h2><div class="chatlog" id="chatlog"><div class="bubble">Hallo! Schön, dass du da bist. Die KI-Verbindung wird später ergänzt.</div></div><div class="row"><input id="msg" placeholder="Nachricht schreiben"><button class="primary" onclick="send()">Senden</button></div><p class="muted">Demo: Nachrichten werden nicht an eine KI übertragen.</p></div></section>
-<section id="memories" hidden><div class="card"><h2>Erinnerungen</h2><p class="muted">Hier kannst du eine lokale Demo-Notiz speichern. Später ergänzen wir ein einsehbares und löschbares Gedächtnis.</p><textarea id="note" rows="5" placeholder="Notiz…"></textarea><div class="actions"><button class="primary" onclick="saveNote()">Notiz speichern</button></div><p id="saved" class="muted"></p></div></section>
-<section id="settings" hidden><div class="card"><h2>Einstellungen</h2><p>App-Name: Moments</p><p>Icon: Halbmond ☾</p><p class="muted">Noch kein KI-Dienst, keine Kamera- oder Mikrofonverbindung und keine Hintergrundaktivität.</p></div></section>
-</main><nav><button onclick="show('home')">⌂<br>Start</button><button onclick="show('chat')">☷<br>Chat</button><button onclick="show('memories')">♡<br>Erinnerungen</button><button onclick="show('settings')">⚙<br>Mehr</button></nav>
-<script>
-function show(id){document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==id);scrollTo(0,0)}
-function send(){let i=document.getElementById('msg'),v=i.value.trim();if(!v)return;let b=document.createElement('div');b.className='bubble mine';b.textContent=v;document.getElementById('chatlog').appendChild(b);i.value=''}
-function saveNote(){try{localStorage.setItem('moments-note',document.getElementById('note').value);document.getElementById('saved').textContent='Auf diesem Gerät im Browser gespeichert.'}catch(e){document.getElementById('saved').textContent='Speichern nicht verfügbar.'}}
-try{document.getElementById('note').value=localStorage.getItem('moments-note')||''}catch(e){}
+*{box-sizing:border-box}body{margin:0;background:#101522;color:#fff;font:16px -apple-system,BlinkMacSystemFont,sans-serif}
+main{height:100svh;min-height:600px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 30%,#424252,#151b28 65%,#0d111b)}
+.top{position:absolute;z-index:2;top:calc(env(safe-area-inset-top) + 14px);left:20px;right:20px;display:flex;justify-content:space-between}.brand{font-size:20px;letter-spacing:.1em}.moon{font-size:29px;color:#eadcff}
+.stage{position:absolute;inset:70px 12px 120px;display:flex;align-items:center;justify-content:center}.portrait{width:100%;height:100%;border-radius:28px;border:1px solid #ffffff30;background:linear-gradient(145deg,#77717b,#3a4050 55%,#161d2a);display:grid;place-items:center;text-align:center;padding:25px;position:relative;overflow:hidden}
+.portrait:before{content:"";position:absolute;width:230px;height:300px;border-radius:48%;background:linear-gradient(145deg,#e1c4b0,#986f6a);opacity:.25;animation:breathe 5s ease-in-out infinite}
+.note{position:relative;text-shadow:0 2px 8px #111;max-width:280px}.note strong{display:block;font-size:28px;margin-bottom:8px}
+@keyframes breathe{0%,100%{transform:translateY(12px) scale(1)}50%{transform:translateY(4px) scale(1.025)}}
+.status{font-size:13px;color:#d9dce6;margin-top:7px}.greeting{position:absolute;left:20px;right:20px;bottom:calc(env(safe-area-inset-bottom) + 88px);padding:14px 16px;border:1px solid #ffffff40;border-radius:18px;background:#111827d9;backdrop-filter:blur(14px);line-height:1.4;z-index:2}
+.controls{position:absolute;z-index:3;bottom:calc(env(safe-area-inset-bottom) + 20px);left:12px;right:12px;display:flex;justify-content:center;gap:8px}
+button{border:1px solid #ffffff40;background:#20283a;color:white;border-radius:16px;padding:12px;font:inherit}button.primary{background:#e8dcff;color:#1b1725;border:0;font-weight:650}
+</style></head><body><main>
+<div class="top"><div><div class="brand">MOMENTS</div><div class="status">● Simone · bereit</div></div><div class="moon">☾</div></div>
+<div class="stage"><div class="portrait"><div class="note"><strong>Simone</strong>Hier kommt ihr festes, fotorealistisches Porträt hin. Diese Version enthält zunächst eine dezente Begrüßungsanimation als Platzhalter.</div></div></div>
+<div class="greeting" id="g">Hey, schön, dass du da bist. 😊 Wie geht es dir heute?</div>
+<div class="controls"><button onclick="hello()">Begrüßung</button><button class="primary" onclick="alert('Die Sprach-KI wird später verbunden.')">🎙 Sprechen</button><button onclick="alert('Der Chat wird später verbunden.')">Nachricht</button></div>
+</main><script>
+const lines=["Hey, schön, dass du da bist. 😊 Wie geht es dir heute?","Da bist du ja! Schön, dich zu sehen. ❤️","Hallo! Wie war dein Tag bisher?"];
+function hello(){let e=document.getElementById('g');e.textContent=lines[Math.floor(Math.random()*lines.length)];e.animate([{opacity:.25,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:420});}
 </script></body></html>
