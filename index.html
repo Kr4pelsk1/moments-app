@@ -1,47 +1,31 @@
 <!doctype html>
-<html lang="de">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#111522">
-<title>Moments</title>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111019"><title>Moments – Simone</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#111522;color:#fff;font:16px -apple-system,BlinkMacSystemFont,sans-serif}
-main{height:100svh;min-height:600px;position:relative;overflow:hidden;background:#171b28}
-.photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%}
-.shade{position:absolute;inset:0;background:linear-gradient(180deg,#090d1880,transparent 28%,transparent 55%,#090d18b8)}
-header{position:absolute;z-index:2;top:calc(env(safe-area-inset-top) + 14px);left:20px;right:20px;display:flex;justify-content:space-between;align-items:center;text-shadow:0 2px 8px #000}
-.brand{font-size:22px;letter-spacing:.08em}.sub{font-size:14px;color:#eee;margin-top:3px}.moon{font-size:30px;color:#f0dca6}
-.greeting{position:absolute;z-index:2;left:18px;right:18px;bottom:calc(env(safe-area-inset-bottom) + 112px);padding:14px 16px;border:1px solid #ffffff55;border-radius:20px;background:#111522c9;backdrop-filter:blur(14px);line-height:1.4}
-.controls{position:absolute;z-index:2;left:16px;right:16px;bottom:calc(env(safe-area-inset-bottom) + 22px);display:flex;gap:9px;justify-content:center}
-button{flex:1;max-width:180px;border:1px solid #ffffff66;background:#171b29dd;color:white;border-radius:18px;padding:13px 8px;font:inherit}
-button.primary{background:#e8d9ff;color:#21182b;border:0;font-weight:650}
-.hint{position:absolute;z-index:2;top:92px;left:20px;right:20px;text-align:center;color:#fff;background:#111522a6;border-radius:12px;padding:8px;font-size:12px}
-</style></head>
-<body><main>
-<img class="photo" src="simone.webp" alt="Simones ausgewähltes Porträt">
-<div class="shade"></div>
-<header><div><div class="brand">MOMENTS</div><div class="sub">☾ Simone · online</div></div><div class="moon">☾</div></header>
-<div class="hint">Dein ausgewähltes Simone-Porträt</div>
-<div class="greeting" id="greeting">Hey, schön, dass du da bist. ❤️ Wie geht es dir heute?</div>
-<div class="controls">
-<button onclick="showGreeting()">Begrüßung</button>
-<button class="primary" onclick="speakGreeting()">🎙 Simone spricht</button>
-<button onclick="stopSpeech()">Stopp</button>
-</div></main>
-<script>
-const lines=["Hey, schön, dass du da bist. ❤️ Wie geht es dir heute?","Na du! Schön, dass du wieder da bist. Erzähl, wie war dein Tag?","Hallo! Ich freue mich, dich zu sehen. Was liegt heute bei dir an?"];
-function showGreeting(){document.getElementById('greeting').textContent=lines[Math.floor(Math.random()*lines.length)];}
-function speakGreeting(){
- if(!('speechSynthesis' in window)){alert('Die Sprachausgabe wird von diesem Browser nicht unterstützt.');return;}
- speechSynthesis.cancel();
- const u=new SpeechSynthesisUtterance(document.getElementById('greeting').textContent);
- u.lang='de-DE';u.rate=0.96;u.pitch=1.08;
- const voices=speechSynthesis.getVoices();
- const german=voices.filter(v=>v.lang.toLowerCase().startsWith('de'));
- const feminine=german.find(v=>/female|anna|katja|petra|helena|siri/i.test(v.name))||german[0];
- if(feminine)u.voice=feminine;
- speechSynthesis.speak(u);
-}
-function stopSpeech(){if('speechSynthesis' in window)speechSynthesis.cancel();}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#382b39,#111019 65%);color:#fff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:560px;margin:auto;padding:28px 20px 40px}.top{display:flex;justify-content:space-between;color:#ddc8d8;letter-spacing:.2em;font-size:13px}h1{font-size:29px;margin:26px 0 6px}.sub{color:#c2b8c8;margin:0 0 22px}.hero{height:220px;border-radius:25px;border:1px solid #574657;background:radial-gradient(circle at 70% 30%,#b77f9d,#493342 45%,#211c2b);display:flex;align-items:end;padding:20px;margin-bottom:23px}.hero strong{font-size:23px}.hero small{display:block;color:#eee0eb;margin-top:4px}.label{font-size:12px;letter-spacing:.15em;color:#c5b7c8;margin-bottom:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tile{background:linear-gradient(145deg,#2c2736,#1c1924);border:1px solid #403849;border-radius:17px;color:white;text-align:left;padding:16px;min-height:112px}.tile:active{border-color:#e0bbd2}.ico{font-size:23px;display:block;margin-bottom:10px}.tile b{display:block;font-size:15px;margin-bottom:5px}.tile small{color:#c2b8c8;line-height:1.35}.wide{grid-column:1/-1;min-height:85px}.panel{display:none;margin-top:17px;padding:17px;border-radius:17px;border:1px solid #403849;background:#211d2a}.panel.active{display:block}.panel h2{margin:0 0 8px;font-size:19px}.panel p{color:#c2b8c8;line-height:1.5;font-size:14px}.row{display:flex;gap:8px}input{min-width:0;flex:1;background:#121019;border:1px solid #51495b;border-radius:11px;padding:12px;color:white;font-size:15px}button.send,.close{border:0;border-radius:11px;padding:11px 14px;background:#d9b8cf;color:#211925;font-weight:600}.close{background:#393242;color:white}.msg{padding:10px 12px;border-radius:12px;background:#342c3c;margin:8px 0;font-size:14px}.me{margin-left:25px;background:#503b4d}.note{font-size:11px;color:#958b9d;text-align:center;line-height:1.5;margin-top:20px}
+</style></head><body><main>
+<div class="top"><span>MOMENTS</span><span>☾</span></div>
+<h1>Schön, dass du da bist.</h1><p class="sub">Was möchtest du heute mit Simone machen?</p>
+<div class="hero"><div><strong>Simone</strong><small>Deine Begleiterin in Moments</small></div></div>
+<div class="label">DEINE MÖGLICHKEITEN</div>
+<div class="grid">
+<button class="tile" data-p="chat"><span class="ico">💬</span><b>Mit Simone schreiben</b><small>Ein Gespräch per Text beginnen</small></button>
+<button class="tile" data-p="voice"><span class="ico">🎙️</span><b>Mit Simone sprechen</b><small>Simones Stimme hören</small></button>
+<button class="tile" data-p="avatar"><span class="ico">✨</span><b>Simone ansehen</b><small>Ihre persönliche Ansicht</small></button>
+<button class="tile" data-p="home"><span class="ico">🏡</span><b>Unser Zuhause</b><small>Wohnzimmer, Schlafzimmer, Küche und Balkon</small></button>
+<button class="tile wide" data-p="memories"><span class="ico">♡</span><b>Erinnerungen</b><small>Gespeicherte Vorlieben und gemeinsame Momente</small></button>
+<button class="tile wide" data-p="settings"><span class="ico">⚙️</span><b>Einstellungen</b><small>Stimme, Darstellung und Privatsphäre</small></button>
+</div>
+<section class="panel" id="chat"><h2>Mit Simone schreiben</h2><p>Der Chatbereich ist vorbereitet. Eine echte KI-Antwortfunktion ist noch nicht verbunden.</p><div id="log"><div class="msg">Hallo! Schön, dass du da bist. 💗</div></div><div class="row"><input id="msg" placeholder="Schreib Simone eine Nachricht…"><button class="send" id="send">Senden</button></div></section>
+<section class="panel" id="voice"><h2>Mit Simone sprechen</h2><p>Hier kannst du Simones bisherige Sprachausgabe testen.</p><button class="send" id="speak">Begrüßung abspielen</button> <button class="close" id="stop">Stopp</button></section>
+<section class="panel" id="avatar"><h2>Simone ansehen</h2><p>Die Avatar-Ansicht ist als nächster Ausbauschritt vorgesehen. Eine animierte oder live reagierende Figur ist noch nicht eingebunden.</p></section>
+<section class="panel" id="home"><h2>Unser Zuhause</h2><p>Die Räume werden später einzeln gestaltet: Wohnzimmer, Schlafzimmer, Küche und Balkon.</p></section>
+<section class="panel" id="memories"><h2>Erinnerungen</h2><p>Eine bearbeitbare Erinnerungsfunktion ist noch nicht eingerichtet. Bitte gib hier vorerst keine privaten oder sensiblen Informationen ein.</p></section>
+<section class="panel" id="settings"><h2>Einstellungen</h2><p>Optionen für Stimme, Darstellung und Privatsphäre folgen.</p></section>
+<p class="note">Moments ist derzeit ein Prototyp. KI-Chat, echte Sprachdialoge, Avatar-Animation und dauerhafte Erinnerungen sind noch nicht verbunden.</p>
+</main><script>
+document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));let p=document.getElementById(b.dataset.p);p.classList.add("active");p.scrollIntoView({behavior:"smooth",block:"nearest"})});
+function send(){let i=document.getElementById("msg"),v=i.value.trim();if(!v)return;let d=document.createElement("div");d.className="msg me";d.textContent=v;document.getElementById("log").appendChild(d);i.value=""}
+document.getElementById("send").onclick=send;document.getElementById("msg").addEventListener("keydown",e=>{if(e.key==="Enter")send()});
+document.getElementById("speak").onclick=()=>{if(!window.speechSynthesis)return; speechSynthesis.cancel();let u=new SpeechSynthesisUtterance("Hallo! Schön, dass du da bist. Ich freue mich auf unsere gemeinsame Zeit.");u.lang="de-DE";u.rate=.94;u.pitch=1.08;speechSynthesis.speak(u)};
+document.getElementById("stop").onclick=()=>speechSynthesis.cancel();
 </script></body></html>
